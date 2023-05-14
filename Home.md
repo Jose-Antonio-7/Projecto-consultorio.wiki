@@ -1,4 +1,7 @@
 # Instalación
+### MongoDB Community 6.0
+
+### Mongosh (MongoDB Shell)
 # Librerías
 # Código
 ## BsonCollectionAttribute
