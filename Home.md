@@ -13,6 +13,7 @@ https://www.mongodb.com/try/download/shell
 
 Link de proceso de instalación de MongoDB Shell.
 https://www.mongodb.com/docs/mongodb-shell/
+
 Para acceder a Mongosh podemos buscarlo como aplicación en nuestro sistema o entrar al Simbolo del Sistema (cmd) y usar el comando "mongosh" para iniciarlo.
 # Librerías
 # Código
