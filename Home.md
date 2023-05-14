@@ -16,8 +16,14 @@ https://www.mongodb.com/docs/mongodb-shell/
 
 Para acceder a Mongosh podemos buscarlo como aplicación en nuestro sistema o entrar al Simbolo del Sistema (cmd) y usar el comando "mongosh" para iniciarlo.
 # Librerías
-Capa de Aplicación
-`MongoDB.Bson`
+### Capa de Aplicación
+
+`MongoDB.Bson` Version 2.19.1
+### Capa de Infraestructura de MongoDB
+
+`MongoDB.Driver` Version 2.19.1
+
+`MongoDB.Driver.Core` Version 2.19.1
 # Código
 ## BsonCollectionAttribute
 `BsonCollectionAttribute `es una clase que se ubica en la carpeta de **Entidades** en **Dominio**, su funcion es permitir a las otras entidades tener un atributo donde se guarde el **nombre de su Coleccion** de MongoDB
