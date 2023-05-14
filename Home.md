@@ -2,7 +2,7 @@
 # Librerías
 # Código
 ## BsonCollectionAttribute
-BsonCollectionAttribute `es una clase que se ubica en la carpeta de **Entidades** en **Dominio**, su funcion es permitir a las otras entidades tener un atributo donde se guarde el **nombre de su Coleccion** de MongoDB
+`BsonCollectionAttribute `es una clase que se ubica en la carpeta de **Entidades** en **Dominio**, su funcion es permitir a las otras entidades tener un atributo donde se guarde el **nombre de su Coleccion** de MongoDB
 ```
 using System;
 using System.Collections.Generic;
