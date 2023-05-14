@@ -1,10 +1,9 @@
 # Instalación
 ### MongoDB Community 6.0.5
-El siguiente link nos llevará a la página para descargar MongoDB Community Server.
-https://www.mongodb.com/try/download/community
+El siguiente link nos llevará a la página para descargar MongoDB Community Server: https://www.mongodb.com/try/download/community
 Seleccionaremos la plataforma Windows, Versión 6.0.5
 Entonces se descargará el paquete de instalación msi, procedemos a darle doble click y seguiremos los pasos de instalación dejando las opciones por default, cuando lleguemos a la instalación de Mongo como servicio lo dejamos en "Network Service User". Habiendo seguido estos pasos también deberíamos de haber descargado MongoDB Compass.
-Para más información se deja la guía de instalación de MongoDB Community en Windows.
+Para más información se deja la guía de instalación de MongoDB Community en Windows: 
 https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/
 ### Mongosh (MongoDB Shell)
 El siguiente link es donde podremos descargar Mongosh, seleccionando la versión sea para Windows y versión 1.8.2. Mongosh es la aplicación por medio de la cual podremos estar accediendo a nuestras bases de dato para ver sus contenidos.
