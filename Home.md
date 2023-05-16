@@ -57,6 +57,54 @@ namespace Consultorio.Dominio.Entidades
     }
 }
 ```
+## MongoContext.cs
+
+`MongoContext.cs` es la clase del contexto donde almacenamos la configuracion necesaria para acceder a la base de datos de Mongo, esta configuracion se extrae de `appsettings.json`
+
+```
+using MongoDB.Driver;
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
+using Consultorio.Dominio.Entidades;
+
+namespace Consultorio.infraestructura.MongoDB.Context
+{
+    public class MongoContext
+    {
+
+        public readonly MongoClient mongoClient;
+        public readonly IMongoDatabase database;
+        public IConfigurationRoot Configuration { get; }
+
+        public MongoContext()
+        {
+            Configuration = new ConfigurationBuilder().SetBasePath(Directory.GetCurrentDirectory()).AddJsonFile("appsettings.json").Build();
+            mongoClient = new MongoClient(Configuration["MongoDBDatabase:ConnectionString"]);
+            database = mongoClient.GetDatabase(Configuration["MongoDBDatabase:DatabaseName"]);
+        }
+    }
+}
+```
+
+## appsettings.json
+
+En `appsettings.json` se necesitaran dos cosas, `ConnectionString `y `DatabaseName`, el `ConnectionString `lo obtenemos de **MongoDB Compass** justo al entrar:
+
+![image](https://github.com/Jose-Antonio-7/Projecto-consultorio/assets/123270797/d4c59e1e-fc45-4bc2-855d-7a83d5035242)
+
+Y `DatabaseName `corresponde al nombre que le hayas dado a la base, en este caso Consultorio
+
+```
+"MongoDBDatabase": {
+    "ConnectionString": "mongodb://localhost:27017",
+    "DatabaseName": "Consultorio",
+  },
+```
 ## Program.cs
 **Infraestructura MongoDB**
 
@@ -72,6 +120,12 @@ builder.Services.AddSingleton<MongoDBDatabaseSettings>(serviceProvider =>
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 ```
 
+Para hacer el cambio entre SQLServer y MongoDB solo se necesita descomentar el que se quiere usar y comentar el otro. Ejemplo usando MongoDB:
+
+```
+using Consultorio.infraestructura.MongoDB.Repositorios;
+//using Consultorio.infraestructura.SqlServer.Repositorios;
+```
 # Referencias
 - [Introduccion basica a MongoDB con ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mongo-app?view=aspnetcore-7.0&tabs=visual-studio)
 - [Ejemplo de implementacion (Incluye MongoContext)](https://github.com/EduardoSampaio/projeto-ddd-asp.core-mongodb)
