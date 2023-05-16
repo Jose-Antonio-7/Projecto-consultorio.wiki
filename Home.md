@@ -105,6 +105,80 @@ Y `DatabaseName `corresponde al nombre que le hayas dado a la base, en este caso
     "DatabaseName": "Consultorio",
   },
 ```
+## Repositorio generico
+
+`Repository.cs` tiene la funcion de nuestro **repositorio generico**, la diferencia mas grande y lo que supuso el mayor reto a trabajar fue que **MongoDB no puede utilizar Entity Framework**, por lo que no podemos asignarle el nombre de **Coleccion **(equivalente de **tabla**) como ya habiamos hecho:
+
+```
+public DbSet<Cliente> Clientes { get; set; }
+public DbSet<Doctor> Doctores { get; set; }
+public DbSet<Consulta> Consultas { get; set; }
+public DbSet<User> Users { get; set; }
+```
+
+En lugar de esto hicimos lo comentado arriba de agregar el atributo `BsonCollection`, de manera que se utilice en el siguiente codigo extrayendose en `GetCollectionName`
+
+```
+using Consultorio.Dominio.Entidades;
+using Consultorio.Dominio.Repositorios;
+using Consultorio.infraestructura.MongoDB.Context;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
+using MongoDB.Driver;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Consultorio.infraestructura.MongoDB.Repositorios
+{
+    public class Repository<T> : IRepository<T> where T : Entity
+    {
+        private readonly MongoContext _mongoContext;
+        private readonly IMongoCollection<T> _collection;
+
+        public Repository()
+        {
+            _mongoContext = new MongoContext();
+            _collection = _mongoContext.database.GetCollection<T>(GetCollectionName(typeof(T)));
+
+        }
+
+        //Este metodo es lo que nos permite extraer el nombre de la coleccion (equivalente a tabla en MongoDB) dependiendo de la clase 
+        //y usarlo para las operaciones
+        private protected string GetCollectionName(Type documentType)
+        {
+            return ((BsonCollectionAttribute)documentType.GetCustomAttributes(
+                    typeof(BsonCollectionAttribute),
+                    true)
+                .FirstOrDefault())?.CollectionName;
+        }
+
+        public Task AcceptChanges()
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<List<T>> GetAll()
+        {
+            return await _collection.Find(_ => true).ToListAsync();
+        }
+
+        public async Task<T> GetById( string id)
+        {
+            var resultado = await _collection.Find(x => x.Id.Equals(id)).FirstOrDefaultAsync();
+            return resultado;
+        }
+
+        public async Task Save(T entity)
+        {
+            await _collection.InsertOneAsync(entity);
+        }
+    }
+}
+```
+
 ## Program.cs
 **Infraestructura MongoDB**
 
